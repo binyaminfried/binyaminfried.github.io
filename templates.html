@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פריד בנימין – תבניות חינמיות להורדה</title>
+<meta name="description" content="התבניות של פריד בנימין: תקציב חודשי, לוח שבועי, רשימת אריזה ורשימת מעבר דירה. קבצים חינמיים בעברית, בלי הרשמה.">
+<meta property="og:title" content="פריד בנימין – תבניות חינמיות להורדה">
+<meta property="og:description" content="ארבע תבניות בעברית לאקסל ול-Google Sheets, בלי הרשמה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14302b;--soft:#4a625d;--bg:#f3f7f5;--accent:#b3471d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 Assistant,Arial,sans-serif}
+a{color:var(--accent)}
+nav,main,footer{max-width:760px;margin:auto;padding-inline:20px}
+nav{display:flex;flex-wrap:wrap;gap:6px 24px;padding-block:20px}
+nav a{color:var(--ink)}
+nav a[aria-current]{font-weight:600;text-decoration:none}
+h1,h2{font-family:"Frank Ruhl Libre",serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(36px,8vw,62px);font-weight:800;margin:36px 0 16px}
+h2{font-size:28px;font-weight:500;margin:0 0 8px}
+p{margin:0 0 16px}
+.lead{font-size:21px;color:var(--soft)}
+section{padding-block:30px;border-top:1px solid #bfd0c9}
+button{font:600 17px Assistant,Arial,sans-serif;color:#fff;background:var(--accent);border:0;border-radius:4px;padding:11px 20px;cursor:pointer}
+button:hover{background:#8f3512}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer{margin-top:40px;padding-block:24px;border-top:1px solid #bfd0c9;color:var(--soft);font-size:16px}
+</style>
+</head>
+<body>
+<nav aria-label="ניווט ראשי">
+<a href="index.html">משמעות השם</a>
+<a href="templates.html" aria-current="page">תבניות להורדה</a>
+</nav>
+<main>
+<h1>התבניות של פריד בנימין</h1>
+<p class="lead">ארבעה קבצים פשוטים בעברית. נפתחים באקסל וב־Google Sheets, חינם ובלי הרשמה.</p>
+
+<section>
+<h2>תקציב חודשי</h2>
+<p>הכנסות והוצאות לפי קטגוריה, עם עמודה למתוכנן ועמודה לבפועל. ממלאים את המתוכנן בתחילת החודש ומעדכנים את הבפועל פעם בשבוע. הסיכום בתחתית מחושב לבד.</p>
+<button type="button" data-file="budget">הורדת תקציב חודשי</button>
+</section>
+<section>
+<h2>לוח שבועי</h2>
+<p>שבוע מראשון עד שבת, מחולק לבוקר, צהריים וערב. כדאי להתחיל מהדברים הקבועים, כמו עבודה, הסעות וחוגים, ורק אז למלא את השאר. כך רואים מיד איפה באמת נשאר זמן.</p>
+<button type="button" data-file="week">הורדת לוח שבועי</button>
+</section>
+<section>
+<h2>רשימת אריזה לטיול</h2>
+<p>מסמכים, בגדים, רחצה, אלקטרוניקה ודברים שנוטים לשכוח. מוחקים את מה שלא רלוונטי ומסמנים כל פריט כשהוא נכנס לתיק. אחרי הטיול שווה להוסיף מה היה חסר.</p>
+<button type="button" data-file="packing">הורדת רשימת אריזה</button>
+</section>
+<section>
+<h2>רשימת מעבר דירה</h2>
+<p>המשימות מסודרות לפי זמן: חודש לפני, שבועיים לפני, שבוע לפני, יום המעבר והשבוע שאחריו. יש עמודה לאחראי, כדי שלא הכול ייפול על אדם אחד.</p>
+<button type="button" data-file="moving">הורדת רשימת מעבר דירה</button>
+</section>
+<section>
+<h2>איך פותחים את הקבצים?</h2>
+<p><strong>אקסל:</strong> לחיצה כפולה על הקובץ. אם הגיליון נפתח משמאל לימין, אפשר להפוך את הכיוון בלשונית "פריסת עמוד".</p>
+<p><strong>Google Sheets:</strong> פותחים גיליון חדש, בוחרים קובץ, ייבוא, ומעלים את הקובץ שהורד.</p>
+<p>מותר להשתמש, לשנות ולהעביר הלאה.</p>
+</section>
+</main>
+<footer>האתר של פריד בנימין · <a href="index.html">מקור השם פריד בנימין</a></footer>
+<script>
+const files={
+budget:["monthly-budget.csv",[["סוג","קטגוריה","מתוכנן","בפועל"],["הכנסה","משכורת","",""],["הכנסה","הכנסה נוספת","",""],["הוצאה","דיור","",""],["הוצאה","חשבונות","",""],["הוצאה","מזון","",""],["הוצאה","תחבורה","",""],["הוצאה","ילדים וחינוך","",""],["הוצאה","בריאות","",""],["הוצאה","פנאי","",""],["הוצאה","שונות","",""],["סיכום","סך הכנסות","=SUM(C2:C3)","=SUM(D2:D3)"],["סיכום","סך הוצאות","=SUM(C4:C11)","=SUM(D4:D11)"],["סיכום","יתרה","=C12-C13","=D12-D13"]]],
+week:["weekly-planner.csv",[["יום","בוקר","צהריים","ערב","הערות"],...["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"].map(d=>[d,"","","",""])]],
+packing:["packing-list.csv",[["קטגוריה","פריט","ארוז?"],["מסמכים","תעודה מזהה או דרכון",""],["מסמכים","כרטיסים והזמנות",""],["מסמכים","ביטוח",""],["בגדים","חולצות",""],["בגדים","מכנסיים",""],["בגדים","תחתונים וגרביים",""],["בגדים","שכבה חמה",""],["בגדים","נעליים נוחות",""],["רחצה","מברשת ומשחת שיניים",""],["רחצה","קרם הגנה",""],["רחצה","תרופות קבועות",""],["אלקטרוניקה","מטען לטלפון",""],["אלקטרוניקה","סוללה ניידת",""],["אלקטרוניקה","מתאם לשקע",""],["נוטים לשכוח","בקבוק מים",""],["נוטים לשכוח","שקית לכביסה",""],["נוטים לשכוח","משקפי שמש",""]]],
+moving:["moving-checklist.csv",[["מתי","משימה","אחראי","בוצע?"],["חודש לפני","לקבל הצעות מחברות הובלה","",""],["חודש לפני","למיין ולמסור מה שלא צריך","",""],["חודש לפני","לאסוף קרטונים","",""],["שבועיים לפני","לתאם העברת אינטרנט","",""],["שבועיים לפני","לארוז חדרים שלא בשימוש","",""],["שבוע לפני","לעדכן חשמל, מים וגז","",""],["שבוע לפני","לסמן קרטונים לפי חדר","",""],["יום המעבר","לצלם מוני חשמל ומים","",""],["יום המעבר","תיק אישי ללילה הראשון","",""],["שבוע אחרי","לעדכן כתובת","",""],["שבוע אחרי","לבדוק מנעולים ומפתחות","",""]]]
+};
+document.querySelectorAll("[data-file]").forEach(b=>b.addEventListener("click",()=>{
+const [name,rows]=files[b.dataset.file];
+const csv="\ufeff"+rows.map(r=>r.map(c=>'"'+c.replace(/"/g,'""')+'"').join(",")).join("\r\n");
+const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+a.download=name;document.body.append(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}));
+</script>
+</body>
+</html>

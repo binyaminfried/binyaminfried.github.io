@@ -32,7 +32,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 footer{margin-top:40px;padding-block:24px;border-top:1px solid #bfd0c9;color:var(--soft);font-size:16px}
 .calc{background:#dfeae5;padding:22px 18px;margin:24px 0}
 .calc label{display:block;font-weight:600}
-#d{width:100%;max-width:100%;font:400 22px Assistant,Arial,sans-serif;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);margin:6px 0 14px;min-height:52px}
+.dt{display:grid;grid-template-columns:3fr 5fr 4fr;gap:8px;margin:8px 0 14px}
+.dt select,.dt input{width:100%;min-width:0;height:52px;font:400 20px Assistant,Arial,sans-serif;padding:0 10px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);margin-top:4px}
+.dt label{font-size:16px}
 #x{width:20px;height:20px;accent-color:var(--accent);vertical-align:-3px}
 #h{font:800 clamp(34px,9vw,54px)/1.2 "Frank Ruhl Libre",serif;margin:22px 0 8px}
 #l{margin:0 0 16px}
@@ -54,10 +56,13 @@ footer{margin-top:40px;padding-block:24px;border-top:1px solid #bfd0c9;color:var
 <h1>מה יום ההולדת העברי שלי?</h1>
 <p class="lead">מזינים תאריך לידה ומקבלים את התאריך העברי, את פרשת השבוע ואת יום ההולדת הבא.</p>
 <div class="calc">
-<label for="d">תאריך לידה לועזי</label>
-<input id="d" type="date" min="1900-01-01" max="2035-12-31">
+<div class="dt" role="group" aria-label="תאריך לידה לועזי">
+<label>יום<select id="dd"><option value="">יום</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select></label>
+<label>חודש<select id="mm"><option value="">חודש</option><option value="1">ינואר</option><option value="2">פברואר</option><option value="3">מרץ</option><option value="4">אפריל</option><option value="5">מאי</option><option value="6">יוני</option><option value="7">יולי</option><option value="8">אוגוסט</option><option value="9">ספטמבר</option><option value="10">אוקטובר</option><option value="11">נובמבר</option><option value="12">דצמבר</option></select></label>
+<label>שנה<input id="yy" type="text" inputmode="numeric" maxlength="4" placeholder="1985" autocomplete="off"></label>
+</div>
 <label><input id="x" type="checkbox"> נולדתי אחרי השקיעה</label>
-<div role="status"><p id="h"></p><p id="l">בחרו תאריך, והתוצאה תופיע כאן.</p></div>
+<div role="status"><p id="h"></p><p id="l">בחרו יום, חודש ושנה, והתוצאה תופיע כאן.</p></div>
 <button type="button" id="s" hidden>העתקת התוצאה לשליחה</button>
 </div>
 <p>החישוב נעשה בדפדפן שלך. תאריך הלידה לא נשלח ולא נשמר.</p>
@@ -84,8 +89,10 @@ const AL="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",$=i=>d
 const GM=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"],DN=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 const par=r=>{const i=Math.ceil((r-P0)/7);if(i<0||i>=PS.length)return null;return PS[i]==="-"?"":PN[AL.indexOf(PS[i])]};
 let out="";
-function run(){const v=$("d").value.split("-").map(Number);$("s").hidden=true;$("h").textContent="";
-if(v.length!==3||!(v[0]>=1900&&v[0]<=2035)){$("l").textContent="בחרו תאריך בין 1900 ל־2035, והתוצאה תופיע כאן.";return}
+function run(){const v=[+$("yy").value,+$("mm").value,+$("dd").value];$("s").hidden=true;$("h").textContent="";
+if(!v[1]||!v[2]||$("yy").value.length<4){$("l").textContent="בחרו יום, חודש ושנה, והתוצאה תופיע כאן.";return}
+if(!(v[0]>=1900&&v[0]<=2035)){$("l").textContent="המחשבון עובד לשנים 1900 עד 2035.";return}
+if(v[2]>new Date(Date.UTC(v[0],v[1],0)).getUTCDate()){$("l").textContent="אין תאריך כזה. בדקו את היום והחודש.";return}
 const r=rdOf(...v)+($("x").checked?1:0),b=toH(r),name=gem(b.d)+" ב"+b.n+" "+gem(b.y%1000);
 const t=new Date(),now=rdOf(t.getFullYear(),t.getMonth()+1,t.getDate());let y=toH(now).y,n=bday(b,y);if(n<now)n=bday(b,++y);
 const g=new Date((n-719163)*864e5),p=par(r),L=["יום "+DN[r%7]];
@@ -93,7 +100,7 @@ if(p)L.push("פרשת "+p);else if(p==="")L.push("שבת של חג או חול �
 if(y>b.y)L.push((n===now?"יום ההולדת העברי שלך היום! מזל טוב, גיל ":"יום ההולדת הבא: יום "+DN[n%7]+", "+g.getUTCDate()+" ב"+GM[g.getUTCMonth()]+" "+g.getUTCFullYear()+", גיל ")+(y-b.y));
 $("h").textContent=name;$("l").textContent=L.join(" · ");
 out="נולדתי ב"+name+(p?", פרשת "+p:"")+". ומה התאריך העברי שלך?\nhttps://binyaminfried.github.io/hebrew-birthday.html";$("s").hidden=false}
-$("d").addEventListener("input",run);$("x").addEventListener("change",run);
+["dd","mm","yy"].forEach(i=>$(i).addEventListener("input",run));$("x").addEventListener("change",run);
 $("s").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(out);$("s").textContent="הועתק"}catch(e){prompt("העתיקו את הטקסט:",out)}setTimeout(()=>$("s").textContent="העתקת התוצאה לשליחה",2000)});
 </script>
 </body>
